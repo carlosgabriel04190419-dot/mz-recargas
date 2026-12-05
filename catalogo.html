@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MZ'Recargas | Recargar Diamantes Free Fire</title>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261204a">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261204b">
     <meta name="theme-color" content="#0c0f18">
     <meta name="description" content="Catálogo de Free Fire: recargas de diamantes ilimitadas, promo primera vez, cajas de tokens, tokens evolutivos y cuentas. Paga con Yape o Plin en MZ'Recargas.">
     <link rel="canonical" href="https://mzrecargas.com/catalogo">
@@ -20,7 +20,7 @@
     <meta property="og:url" content="https://mzrecargas.com/catalogo">
     <meta name="twitter:card" content="summary">
     <script>try{var t=localStorage.getItem('mzrecargas_tema_v2');if(t==="light"||t==="dark")document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-    <link rel="stylesheet" href="style.css?v=20261204a">
+    <link rel="stylesheet" href="style.css?v=20261204b">
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 </head>
 <body>
@@ -30,7 +30,7 @@
 
     <nav class="navbar">
         <a href="./" class="nav-logo-premium">
-            <img src="logo.svg?v=20261204a" alt="MZ'Recargas" class="logo-img">
+            <img src="logo.svg?v=20261204b" alt="MZ'Recargas" class="logo-img">
             <div class="logo-text"><span class="text-mz">MZ'</span><span class="text-recargas">Recargas</span></div>
         </a>
         <div class="nav-links">
@@ -213,7 +213,7 @@
         <div class="footer-grid">
             <div class="footer-col">
                 <div class="footer-logo">
-                    <img src="logo.svg?v=20261204a" alt="MZ'Recargas" style="width:30px; height:30px;">
+                    <img src="logo.svg?v=20261204b" alt="MZ'Recargas" style="width:30px; height:30px;">
                     <span style="font-size:18px; font-weight:800;"><span class="text-mz">MZ'</span><span class="text-recargas">Recargas</span></span>
                 </div>
                 <p>Tu tienda de confianza para recargas de diamantes de Free Fire. Pagos verificados a mano y entrega rápida.</p>
@@ -284,7 +284,7 @@
 
                 <div class="resumen-compra">
                     <div class="resumen-fila"><span>Producto:</span><strong id="rc-producto"></strong></div>
-                    <div class="resumen-fila"><span id="rc-cantidad-label">Diamantes:</span><strong id="rc-cantidad"></strong></div>
+                    <div class="resumen-fila" id="rc-cantidad-fila"><span id="rc-cantidad-label">Diamantes:</span><strong id="rc-cantidad"></strong></div>
                     <div class="resumen-divisor"></div>
                     <div class="resumen-fila"><span>Costo a descontar:</span><strong id="rc-costo" style="color:var(--error);"></strong></div>
                     <div class="resumen-divisor"></div>
@@ -365,7 +365,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="sesion.js?v=20261204a"></script>
+    <script src="sesion.js?v=20261204b"></script>
     <script>
         const WHATSAPP_NUMERO = '51901150296';
         const NOMBRES_CATALOGO = {
@@ -471,8 +471,8 @@
         }
 
         // Imagen de cada producto, elegida por su nombre (así los que se creen desde el panel la reciben solos):
-        // tarjetas semanal y mensual, Pase Booyah, fragmentos y diamantes según cuántos traen. Devuelve el nombre
-        // del archivo en img/paquetes/, o null si ese producto no tiene imagen (se usan los emojis).
+        // tarjetas semanal y mensual, Pase Booyah, fragmentos, cajas y diamantes según cuántos traen. Devuelve el
+        // nombre del archivo en img/paquetes/, o null si ese producto no tiene imagen (se usan los emojis).
         const TRAMOS_DIAMANTES = [[150, '100'], [400, '310'], [800, '570'], [1500, '1k'], [3500, '2k'], [Infinity, '6k']];
         function imagenDeProducto(p) {
             const nombre = String(p.nombre || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -480,6 +480,7 @@
             if (/mensual|monthly|\b30 ?dias?\b/.test(nombre)) return 'tarjeta-mensual';
             if (/pase(?!.*nivel)|boo?ya+h/.test(nombre)) return 'pase-booyah';
             if (p.categoria === 'tokens_evolutivos' || /fragmento/.test(nombre)) return 'token';
+            if (p.categoria === 'cajas_tokens' || /\bcajas?\b/.test(nombre)) return 'caja-evolutiva';
             if (/diamante/.test(nombre)) {
                 const cuantos = parseInt((nombre.match(/\d[\d.,]*/) || [''])[0].replace(/[.,]/g, ''), 10);
                 if (cuantos) return 'diamantes-' + TRAMOS_DIAMANTES.find(t => cuantos <= t[0])[1];
@@ -580,7 +581,8 @@
             const bloqueCantExacta = document.getElementById('cantidad-exacta');
             bloqueCantExacta.style.display = cantExacta ? 'block' : 'none';
             if (cantExacta) {
-                document.getElementById('cantidad-exacta-icono').innerText = cantExacta.emoji;
+                const imagenExacta = imagenDeProducto({ categoria, nombre: cantExacta.nombreUnidad });
+                document.getElementById('cantidad-exacta-icono').innerHTML = imagenExacta ? `<img src="img/paquetes/${imagenExacta}.webp" alt="">` : cantExacta.emoji;
                 document.getElementById('cantidad-exacta-desc').innerText =
                     `Escribe cuántas ${cantExacta.nombreUnidad} necesitas — S/ ${cantExacta.rate.toFixed(2)} por unidad, mínimo ${cantExacta.minimo}.`;
                 document.getElementById('cantidad-exacta-input').value = '';
@@ -1304,6 +1306,8 @@
             document.getElementById('rc-producto').innerText = paqueteElegido.nombre;
             document.getElementById('rc-cantidad-label').innerText = (paqueteElegido.unidad || 'Cantidad') + ':';
             document.getElementById('rc-cantidad').innerText = paqueteElegido.cantidad.toLocaleString('es-PE') + ' ' + config.emoji;
+            // Las tarjetas y el pase no se cuentan en diamantes: con el nombre del producto basta.
+            document.getElementById('rc-cantidad-fila').style.display = /^(tarjeta|pase)-/.test(imagenDeProducto(paqueteElegido) || '') ? 'none' : '';
             document.getElementById('rc-costo').innerText = '- ' + formatearSoles(precio);
             document.getElementById('rc-saldo-actual').innerText = formatearSoles(saldoActual);
             document.getElementById('rc-saldo-restante').innerText = formatearSoles(saldoActual - precio);

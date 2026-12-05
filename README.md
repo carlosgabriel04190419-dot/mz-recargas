@@ -83,7 +83,7 @@ Esto sí se hace editando archivos (ver la [Guía para el dueño](GUIA-DEL-DUENO
 | Los colores de la tienda | `style.css` (los colores principales están al comienzo, en `:root`) |
 | El logo y el ícono | `logo.svg` y `favicon.svg` (reemplázalos con el mismo nombre) |
 | Las imágenes de los catálogos | `banner-*.jpg` y `banner-promo.jpeg` (reemplázalas con el mismo nombre) |
-| Las imágenes de los paquetes (diamantes, pase, tarjetas, fragmentos) | `img/paquetes/` (reemplázalas con el mismo nombre; mejor `.webp`, con fondo transparente y de unos 480 px). Se eligen solas por el **nombre** del paquete: "Tarjeta Semanal", "Tarjeta Mensual", "Pase…"/"Booyah", los "Fragmentos" y, en los diamantes, por la cantidad del nombre (110, 341, 572, 1166, 2398, 6160). La regla está en `imagenDeProducto()` de `catalogo.html`. |
+| Las imágenes de los paquetes (diamantes, pase, tarjetas, fragmentos, cajas) | `img/paquetes/` (reemplázalas con el mismo nombre; mejor `.webp`, con fondo transparente y de unos 480 px). Se eligen solas por el **nombre** del paquete: "Tarjeta Semanal", "Tarjeta Mensual", "Pase…"/"Booyah", los "Fragmentos", las "Cajas" y, en los diamantes, por la cantidad del nombre (110, 341, 572, 1166, 2398, 6160). La regla está en `imagenDeProducto()` de `catalogo.html`. |
 | El video de fondo de la web | `video-fondo.mp4` (mismo nombre; sin sonido y comprimido, para no gastar datos) |
 | El **WhatsApp de contacto** (botón flotante, pie de página…) | Está escrito en unos 12 archivos. Usa "buscar y reemplazar en todo el proyecto" de Visual Studio Code con `51901150296` y `901 150 296`. **No** cambies `README.md` ni `supabase/schema.sql`. Los datos de Yape y Plin se cambian en el panel, no aquí. |
 | Los enlaces del pie de página o las redes | `scripts/footer.html` y luego `python3 scripts/sincronizar-footer.py` |
@@ -110,7 +110,7 @@ Esto sí se hace editando archivos (ver la [Guía para el dueño](GUIA-DEL-DUENO
 | `style.css` | Estilos generales de toda la tienda. |
 | `sesion.js` | Código compartido por todas las páginas: conexión con Supabase, sesión, saldo en la barra, tema oscuro/claro, asistente, "compras en vivo" y la ventana que pide el WhatsApp. |
 | `logo.svg`, `favicon.svg`, `banner-*`, `video-fondo.mp4` | Logo, ícono, imágenes de los catálogos y video de fondo. |
-| `img/paquetes/` | Las imágenes de los paquetes (diamantes, pase, tarjetas semanal y mensual, fragmentos). |
+| `img/paquetes/` | Las imágenes de los paquetes (diamantes, pase, tarjetas semanal y mensual, fragmentos, cajas). |
 | `qr-yape.jpeg`, `qr-plin.jpeg` | Los QR de siempre. Los nuevos que suba el dueño desde el panel se guardan en Supabase. |
 | `robots.txt`, `sitemap.xml` | Le dicen a Google qué páginas mostrar. |
 | `CNAME` | Le dice a GitHub que la web se llama `mzrecargas.com`. **No lo borres.** |
