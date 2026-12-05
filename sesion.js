@@ -375,7 +375,7 @@ function pintarFondoVideo() {
     if (document.querySelector('.site-bg-video')) return;
     document.body.insertAdjacentHTML('afterbegin', `
         <video class="site-bg-video" autoplay muted loop playsinline aria-hidden="true">
-            <source src="login-bg.mp4" type="video/mp4">
+            <source src="video-fondo.mp4" type="video/mp4">
         </video>
         <div class="site-bg-overlay"></div>
     `);
